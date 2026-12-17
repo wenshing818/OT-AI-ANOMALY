@@ -30,3 +30,17 @@ func TestAlerts(t *testing.T) {
 		t.Fatalf("alerts failed: %d %s", rec.Code, rec.Body.String())
 	}
 }
+
+func TestReadings(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "readings.json")
+	if err := os.WriteFile(path, []byte(`{"asset":"PLC-LAB-01","synthetic_data":true,"readings":[{"minute":1,"pressure_bar":5.2}]}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("READINGS_PATH", path)
+	req := httptest.NewRequest(http.MethodGet, "/readings", nil)
+	rec := httptest.NewRecorder()
+	newMux("missing.json").ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"pressure_bar":5.2`) {
+		t.Fatalf("readings failed: %d %s", rec.Code, rec.Body.String())
+	}
+}

@@ -39,6 +39,27 @@ func writeJSON(w http.ResponseWriter, value any) {
 	_ = json.NewEncoder(w).Encode(value)
 }
 
+type readingsFile struct {
+	Asset         string          `json:"asset"`
+	SyntheticData bool            `json:"synthetic_data"`
+	Readings      json.RawMessage `json:"readings"`
+}
+
+func loadReadings(path string) readingsFile {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return readingsFile{Asset: "PLC-LAB-01", SyntheticData: true, Readings: json.RawMessage("[]")}
+	}
+	var parsed readingsFile
+	if err := json.Unmarshal(data, &parsed); err != nil {
+		return readingsFile{Asset: "PLC-LAB-01", SyntheticData: true, Readings: json.RawMessage("[]")}
+	}
+	if len(parsed.Readings) == 0 {
+		parsed.Readings = json.RawMessage("[]")
+	}
+	return parsed
+}
+
 func newMux(alertsPath string) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
@@ -52,6 +73,13 @@ func newMux(alertsPath string) http.Handler {
 	})
 	mux.HandleFunc("/alerts", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, loadAlerts(alertsPath))
+	})
+	mux.HandleFunc("/readings", func(w http.ResponseWriter, r *http.Request) {
+		readingsPath := os.Getenv("READINGS_PATH")
+		if readingsPath == "" {
+			readingsPath = "data/readings.json"
+		}
+		writeJSON(w, loadReadings(readingsPath))
 	})
 	return mux
 }

@@ -16,8 +16,8 @@ flowchart LR
   A[Synthetic OT telemetry simulator] --> B[Rolling baseline detector]
   B --> C[Alert scoring and explanation]
   C --> D[alerts.json]
-  D --> E[Future Go API]
-  E --> F[Future React operator dashboard]
+  D --> E[Go API]
+  E --> F[React operator dashboard]
 ```
 
 ## Run it
@@ -41,10 +41,20 @@ curl http://localhost:8080/alerts
 go test ./...
 ```
 
+## React operator dashboard (v0.3)
+```bash
+python3 src/demo.py --minutes 180 --seed 42
+go run ./cmd/api
+cd dashboard
+npm install
+npm run dev
+```
+Open http://localhost:5173. The dashboard shows the asset, four telemetry trend charts with alert markers, severity filtering, and a click-through explanation with the recommended operator action. If the Go API is not running, it falls back to clearly labelled sample data.
+
 ## Roadmap
-- v0.1 Python simulator + detector + tests (this version)
-- v0.2 Go API serving `/health`, `/alerts`, `/assets` (done)
-- v0.3 React operator dashboard with asset list, trend chart, alert explanation
+- v0.1 Python simulator + detector + tests (done)
+- v0.2 Go API serving `/health`, `/alerts`, `/assets`, `/readings` (done)
+- v0.3 React operator dashboard with asset list, trend charts, alert explanation (done)
 - v0.4 Isolation Forest model comparison and evaluation report
 - v0.5 Docker Compose one-command run
 

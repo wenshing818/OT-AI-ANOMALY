@@ -123,6 +123,18 @@ def main() -> None:
     alerts = detect(readings)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
+    readings_output = output.with_name("readings.json")
+    readings_output.write_text(
+        json.dumps(
+            {
+                "asset": "PLC-LAB-01",
+                "synthetic_data": True,
+                "readings": [asdict(r) for r in readings],
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     output.write_text(
         json.dumps(
             {

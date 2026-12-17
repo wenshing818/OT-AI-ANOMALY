@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .venv/
 data/alerts.json
+data/readings.json
+dashboard/node_modules/
+dashboard/dist/

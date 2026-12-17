@@ -31,9 +31,19 @@ cat data/alerts.json
 python3 -m unittest discover -s tests -v
 ```
 
+## Go API (v0.2)
+```bash
+python3 src/demo.py --minutes 180 --seed 42
+go run ./cmd/api
+curl http://localhost:8080/health
+curl http://localhost:8080/assets
+curl http://localhost:8080/alerts
+go test ./...
+```
+
 ## Roadmap
 - v0.1 Python simulator + detector + tests (this version)
-- v0.2 Go API serving `/health`, `/alerts`, `/assets`
+- v0.2 Go API serving `/health`, `/alerts`, `/assets` (done)
 - v0.3 React operator dashboard with asset list, trend chart, alert explanation
 - v0.4 Isolation Forest model comparison and evaluation report
 - v0.5 Docker Compose one-command run

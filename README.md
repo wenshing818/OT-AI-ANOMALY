@@ -1,0 +1,45 @@
+# OT AI Anomaly Detection Demo
+
+A small, safe portfolio demo showing how AI-style anomaly detection can support OT security monitoring.
+
+**Safety first:** all data is synthetic. This project does not connect to, scan, or control any real PLC, SCADA, DCS, or critical-infrastructure system. It is a lab/twin-style learning demo only.
+
+## What it does
+1. Simulates OT sensor telemetry: temperature, pressure, vibration, and Modbus-like request rate.
+2. Injects labelled anomalies: sensor drift, pressure spike, vibration burst, and request-rate flood.
+3. Detects anomalies with a rolling z-score baseline plus simple OT safety rules.
+4. Writes alerts to `data/alerts.json` with severity, reason, and recommended operator action.
+
+## Architecture
+```mermaid
+flowchart LR
+  A[Synthetic OT telemetry simulator] --> B[Rolling baseline detector]
+  B --> C[Alert scoring and explanation]
+  C --> D[alerts.json]
+  D --> E[Future Go API]
+  E --> F[Future React operator dashboard]
+```
+
+## Run it
+```bash
+python3 src/demo.py --minutes 180 --seed 42
+cat data/alerts.json
+```
+
+## Test it
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+## Roadmap
+- v0.1 Python simulator + detector + tests (this version)
+- v0.2 Go API serving `/health`, `/alerts`, `/assets`
+- v0.3 React operator dashboard with asset list, trend chart, alert explanation
+- v0.4 Isolation Forest model comparison and evaluation report
+- v0.5 Docker Compose one-command run
+
+## Why this matters for OT security
+OT defenders need detection that explains itself: what changed, how far from baseline, which asset, and what the operator should check first. This demo focuses on that explanation layer, not just a model score.
+
+## Licence
+MIT

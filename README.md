@@ -55,11 +55,19 @@ Open http://localhost:5173. The dashboard shows the asset, four telemetry trend 
 - v0.1 Python simulator + detector + tests (done)
 - v0.2 Go API serving `/health`, `/alerts`, `/assets`, `/readings` (done)
 - v0.3 React operator dashboard with asset list, trend charts, alert explanation (done)
-- v0.4 Isolation Forest model comparison and evaluation report
-- v0.5 Docker Compose one-command run
+- v0.4 Isolation Forest model + evaluation report + Docker (done)
+- v0.5 Public OT/ICS dataset ingest
 
 ## Why this matters for OT security
 OT defenders need detection that explains itself: what changed, how far from baseline, which asset, and what the operator should check first. This demo focuses on that explanation layer, not just a model score.
 
 ## Licence
 MIT
+
+## Model evaluation (v0.4)
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python src/model.py
+cat docs/evaluation-report.md
+docker compose up --build
+```
